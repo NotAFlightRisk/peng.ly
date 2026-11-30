@@ -44,7 +44,7 @@ export const panels = {
 };
 
 // how many posts make the front page, the rest are on /blog
-export const latestPosts = 10;
+export const latestPosts = 14;
 
 // the little 'uns, under the featured ones on /projects
 export const miniApps = {
