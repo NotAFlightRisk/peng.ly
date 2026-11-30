@@ -2,7 +2,7 @@ import { site } from '#lib/config.js';
 import type { Project } from '#lib/content.js';
 import { once } from '#lib/once.server.js';
 
-type Shot = { alt: string; width: number; height: number; light: { small: string; large: string } };
+type Shot = { alt: string; width: number; height: number; dark: { small: string; large: string } };
 
 type App = Pick<Project, 'name' | 'title' | 'logo' | 'featured' | 'topics' | 'created'> & {
 	tagline: string;
@@ -16,10 +16,11 @@ type App = Pick<Project, 'name' | 'title' | 'logo' | 'featured' | 'topics' | 'cr
 	screenshots: Shot[];
 };
 
-// no order means the back o' the queue, still most starred first
+// no order means the back o' the queue
 const place = ({ order }: App) => order ?? Infinity;
 
-const screenshot = ({ alt, width, height, light: { small, large } }: Shot) => ({
+// the dark 'uns, to match us, or the light one if that's all it's got
+const screenshot = ({ alt, width, height, dark: { small, large } }: Shot) => ({
 	src: large,
 	srcset: `${small} 800w, ${large} 1600w`,
 	alt,
@@ -46,11 +47,12 @@ const project = (app: App): Project => ({
 	}
 });
 
-// the portfolio keeps the list, featured ones first in the order it likes 'em
+// the portfolio keeps the list, featured ones first in the order it likes 'em, then most starred
 export const projects = (fetch: typeof globalThis.fetch) =>
 	once('projects', async () => {
 		const response = await fetch(new URL('/api/apps.json', site.portfolio));
 		if (!response.ok) throw new Error(`The portfolio gave us a ${response.status} for its apps`);
 		const apps: App[] = (await response.json()).apps;
-		return apps.sort((a, b) => place(a) - place(b)).map(project);
+		const featured = apps.filter((app) => app.featured).sort((a, b) => place(a) - place(b));
+		return [...featured, ...apps.filter((app) => !app.featured)].map(project);
 	});

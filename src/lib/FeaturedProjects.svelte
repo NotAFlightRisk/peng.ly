@@ -24,7 +24,7 @@
 					<img
 						src={screenshot.src}
 						srcset={screenshot.srcset}
-						sizes="(width >= 40rem) 50vw, 100vw"
+						sizes="(width >= 40rem) min(50vw, 34rem), 100vw"
 						alt={screenshot.alt}
 						loading={i ? 'lazy' : 'eager'}
 						fetchpriority={i ? 'auto' : 'high'}

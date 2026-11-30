@@ -67,7 +67,7 @@
 
 	{#if image}
 		<div class="screenshot">
-			<img src={image.src} srcset={image.srcset} sizes="(width >= 55rem) 60vw, 100vw" alt={image.alt} fetchpriority="high" />
+			<img src={image.src} srcset={image.srcset} sizes="(width >= 55rem) min(60vw, 52rem), 100vw" alt={image.alt} fetchpriority="high" />
 		</div>
 	{/if}
 </div>
