@@ -1,8 +1,15 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	type Props = { title: string; id?: string; href?: string; count?: number; children: Snippet };
-	let { title, id, href, count, children }: Props = $props();
+	type Props = {
+		title: string;
+		id?: string;
+		href?: string;
+		all?: { href: string };
+		count?: number;
+		children: Snippet;
+	};
+	let { title, id, href, all, count, children }: Props = $props();
 
 	// nought, or no number at all, an' the button just says View all
 	const tally = $derived(count ? ` (${count})` : '');
@@ -11,7 +18,9 @@
 <section {id}>
 	<header>
 		<h2>{title}</h2>
-		{#if href}<a class="button" {href} aria-label="View all{tally} {title}">View all{tally}</a>{/if}
+		{#if href}
+			<a class="button" href={all?.href ?? href} aria-label="View all{tally} {title}">View all{tally}</a>
+		{/if}
 	</header>
 	<div>{@render children()}</div>
 </section>

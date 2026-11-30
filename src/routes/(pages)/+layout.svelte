@@ -26,7 +26,8 @@
 		<h1>{page.data.title}</h1>
 		<div class="intro">
 			<p>
-				{page.data.description}{#if page.data.rss}, also available <a href={page.data.rss}>via RSS</a>{/if}
+				{page.data.description}
+				{#if page.data.all}{page.data.all.lead} <a href={page.data.all.href}>{page.data.all.label}</a>{/if}
 			</p>
 			<!-- some pages bring a gadget to sit on the end o' the description -->
 			{#if page.data.beside}
