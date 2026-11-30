@@ -12,7 +12,7 @@
 
 ## Developing
 
-Static site built with SvelteKit, on Node 22 or newer. Data is pulled from GitHub API, so a `GITHUB_TOKEN` is needed.
+Static site built with SvelteKit, on Node 22 or newer. Projects come from the [portfolio API](https://portfolio.peng.ly/api), security reports from [security.peng.ly's](https://security.peng.ly/api), and the rest from GitHub's, so a `GITHUB_TOKEN` is needed.
 
 ```sh
 npm install

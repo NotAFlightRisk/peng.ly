@@ -1,14 +1,13 @@
 <script lang="ts">
-	import { projects } from '#lib/content.js';
+	import type { Project } from '#lib/content.js';
 	import IconLink from '#lib/IconLink.svelte';
 	import Github from '~icons/tabler/brand-github';
 
-	// only the big 'uns make the front page
-	const featured = projects.filter((project) => project.featured);
+	let { projects }: { projects: Project[] } = $props();
 </script>
 
 <ul>
-	{#each featured as { name, title, description, repo, logo } (repo)}
+	{#each projects as { name, title, description, repo, logo } (repo)}
 		{@const source = `https://github.com/${repo}`}
 		<li>
 			<IconLink href="/projects/{name}" icon={logo}>{name}</IconLink>

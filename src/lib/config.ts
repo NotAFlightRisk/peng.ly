@@ -2,6 +2,8 @@ export const site = {
 	name: 'Peng.ly',
 	url: 'https://peng.ly',
 	blog: 'https://blog.peng.ly',
+	portfolio: 'https://portfolio.peng.ly',
+	research: 'https://security.peng.ly',
 	author: 'Iain',
 	github: 'NotAFlightRisk',
 	security: 'security@peng.ly',

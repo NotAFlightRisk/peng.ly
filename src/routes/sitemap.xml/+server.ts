@@ -1,6 +1,5 @@
 import { site } from '#lib/config.js';
-import { projects } from '#lib/content.js';
-import { repoInfo } from '#lib/github.server.js';
+import { projects } from '#lib/projects.server.js';
 
 export const prerender = true;
 
@@ -24,9 +23,7 @@ const entry = (path: string, lastmod?: string) =>
 
 export const GET = async ({ fetch }) => {
 	// fresh as the repo's last push
-	const dated = await Promise.all(
-		projects.map(async ({ name, repo }) => entry(`/projects/${name}`, (await repoInfo(fetch, repo)).stats.updated))
-	);
+	const dated = (await projects(fetch)).map(({ name, stats }) => entry(`/projects/${name}`, stats.updated));
 
 	return new Response(
 		`<?xml version="1.0" encoding="UTF-8"?>

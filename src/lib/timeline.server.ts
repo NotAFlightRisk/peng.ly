@@ -1,8 +1,9 @@
 import { answered } from '#lib/answers.server.js';
-import { projects, reports, type Moment } from '#lib/content.js';
+import type { Moment } from '#lib/content.js';
 import { mine, theirs } from '#lib/contributions.server.js';
-import { repoInfo } from '#lib/github.server.js';
 import { blogPosts } from '#lib/posts.server.js';
+import { projects } from '#lib/projects.server.js';
+import { reports } from '#lib/reports.server.js';
 
 const github = (path: string) => `https://github.com/${path}`;
 
@@ -15,22 +16,23 @@ const moment = (kind: Moment['kind'], date: string, title: string, href: string,
 
 // every fing on its own, newest first
 export const moments = async (fetch: typeof globalThis.fetch) => {
-	const [external, internal, answers, posts, born] = await Promise.all([
+	const [external, internal, answers, posts, apps, advisories] = await Promise.all([
 		theirs(fetch),
 		mine(fetch),
 		answered(fetch),
 		blogPosts(fetch),
-		Promise.all(projects.map(async ({ repo }) => (await repoInfo(fetch, repo)).created))
+		projects(fetch),
+		reports(fetch)
 	]);
 
 	// only our PRs on repos that made it onto /projects
-	const shipped = internal.filter(({ repo }) => projects.some((project) => project.repo === repo));
+	const shipped = internal.filter(({ repo }) => apps.some((project) => project.repo === repo));
 
 	return [
 		...external.map(({ repo, number, title, merged }) => moment('theirs', merged, title, github(`${repo}/pull/${number}`), repo)),
 		...shipped.map(({ repo, number, title, merged }) => moment('mine', merged, title, github(`${repo}/pull/${number}`), repo)),
-		...projects.map(({ repo, description, site }, i) => moment('project', born[i], description, site ?? github(repo), repo)),
-		...reports.map(({ ghsa, published, title, repo }) => moment('report', published, title, github(`${repo}/security/advisories/${ghsa}`), repo)),
+		...apps.map(({ repo, description, site, created }) => moment('project', created, description, site ?? github(repo), repo)),
+		...advisories.map(({ ghsa, published, title, repo }) => moment('report', published, title, github(`${repo}/security/advisories/${ghsa}`), repo)),
 		...posts.map(({ date, title, url }) => moment('post', date, title, url)),
 		...answers.map(({ repo, number, title, answered }) => moment('answer', answered, title, github(`${repo}/discussions/${number}`), repo))
 	].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
