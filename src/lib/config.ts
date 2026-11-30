@@ -26,18 +26,21 @@ export const panels = {
 		title: 'Security Research',
 		href: '/security-reports',
 		description: 'Sometimes I find, diagnose and responsibly report security issues in open source projects. Below are some recently published reports, all for issues that have since been patched.',
+		all: { lead: 'View all on', label: 'security.peng.ly', href: site.research },
 		meta: 'Security issues I\'ve found and reported in open source projects, with CVE numbers where they were assigned.'
 	},
 	projects: {
 		title: 'Projects',
 		href: '/projects',
-		description: 'Apps I\'ve built and maintain',
+		description: 'Apps I\'ve built and am maintaining.',
+		all: { lead: 'View all on my', label: 'Portfolio', href: site.portfolio },
 		meta: 'Apps and tools I\'ve built and still look after, with links to the source and to anything that\'s running.'
 	},
 	writing: {
 		title: 'Writing',
 		href: '/blog',
-		description: 'Random things I\'ve been looking into',
+		description: 'Random and (sometimes) interesting things I\'ve been looking into recently.',
+		all: { lead: 'View all', label: 'on my blog', href: site.blog },
 		rss: `${site.blog}/rss.xml`,
 		meta: 'Occasional posts about code, security, and whatever else I\'ve been poking at.'
 	}
