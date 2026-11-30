@@ -2,6 +2,8 @@ export const site = {
 	name: 'Peng.ly',
 	url: 'https://peng.ly',
 	blog: 'https://blog.peng.ly',
+	portfolio: 'https://portfolio.peng.ly',
+	research: 'https://security.peng.ly',
 	author: 'Iain',
 	github: 'NotAFlightRisk',
 	security: 'security@peng.ly',
@@ -42,7 +44,7 @@ export const panels = {
 };
 
 // how many posts make the front page, the rest are on /blog
-export const latestPosts = 10;
+export const latestPosts = 14;
 
 // the little 'uns, under the featured ones on /projects
 export const miniApps = {

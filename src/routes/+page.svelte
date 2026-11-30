@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { site, panels, pages } from '#lib/config.js';
-	import { projects, reports } from '#lib/content.js';
 	import Penguin from '#lib/Penguin.svelte';
 	import Panel from '#lib/Panel.svelte';
 	import Contributions from '#lib/Contributions.svelte';
@@ -12,9 +11,6 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
-
-	// the front page only gets reports with a CVE number on 'em
-	const featured = reports.filter(({ cve }) => cve);
 
 	// what Google calls the site
 	const website = schema({ '@type': 'WebSite', name: site.name, url: new URL('/', site.url).href });
@@ -52,9 +48,9 @@
 </header>
 
 <main>
-	<Panel {...panels.projects} count={projects.length}><Projects /></Panel>
+	<Panel {...panels.projects} count={data.projectCount}><Projects projects={data.projects} /></Panel>
 	<Panel {...panels.writing} count={data.postCount}><Posts posts={data.posts} /></Panel>
-	<Panel {...panels.security} count={reports.length}><Reports reports={featured} idFirst /></Panel>
+	<Panel {...panels.security} count={data.reportCount}><Reports reports={data.reports} idFirst /></Panel>
 	<Panel {...panels.contributions} count={data.total}>
 		<Contributions contributions={data.contributions} />
 	</Panel>

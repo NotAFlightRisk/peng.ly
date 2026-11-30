@@ -1,6 +1,5 @@
 import { GITHUB_TOKEN } from '$app/env/private';
 import type { Contribution } from '#lib/content.js';
-import { once } from '#lib/once.server.js';
 
 const ask = async (fetch: typeof globalThis.fetch, path: string, init: RequestInit) => {
 	const headers = new Headers(init.headers);
@@ -17,23 +16,6 @@ export const gh = async (fetch: typeof globalThis.fetch, path: string, body?: ob
 // same again, but any markdown comes back as the HTML GitHub would show
 export const ghHtml = async (fetch: typeof globalThis.fetch, path: string) =>
 	(await ask(fetch, path, { headers: { accept: 'application/vnd.github.html+json' } })).text();
-
-// a repo's stats, plus topics for the search engines an' its birthday for the timeline
-export const repoInfo = (fetch: typeof globalThis.fetch, repo: string) =>
-	once(`repos/${repo}`, async () => {
-		const info = await gh(fetch, `repos/${repo}`);
-		return {
-			topics: info.topics as string[],
-			created: info.created_at as string,
-			stats: {
-				stars: info.stargazers_count,
-				language: info.language,
-				// GitHub for "dunno which licence"
-				licence: info.license?.spdx_id === 'NOASSERTION' ? undefined : info.license?.spdx_id,
-				updated: info.pushed_at
-			}
-		};
-	});
 
 type Thread = { repo: string; number: number; title: string; merged?: string };
 

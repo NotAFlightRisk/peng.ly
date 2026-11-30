@@ -5,4 +5,4 @@
 	let { data }: PageProps = $props();
 </script>
 
-<Timeline moments={data.moments} />
+<Timeline moments={data.moments} projects={data.projects} />

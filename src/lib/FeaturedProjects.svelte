@@ -1,11 +1,9 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
 	import type { Project } from '#lib/content.js';
 	import ProjectLinks from '#lib/ProjectLinks.svelte';
 	import Stats from '#lib/Stats.svelte';
 
-	type Featured = Project & { stats: ComponentProps<typeof Stats> };
-	let { projects }: { projects: Featured[] } = $props();
+	let { projects }: { projects: Project[] } = $props();
 </script>
 
 <ul>
@@ -24,8 +22,10 @@
 				<!-- same link as the first button, just for clickin' -->
 				<a class="screenshot" href={site ?? `https://github.com/${repo}`} target="_blank" tabindex="-1" aria-hidden="true">
 					<img
-						src={screenshot}
-						alt="Screenshot of {title}"
+						src={screenshot.src}
+						srcset={screenshot.srcset}
+						sizes="(width >= 40rem) min(50vw, 34rem), 100vw"
+						alt={screenshot.alt}
 						loading={i ? 'lazy' : 'eager'}
 						fetchpriority={i ? 'auto' : 'high'}
 					/>

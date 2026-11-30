@@ -1,6 +1,8 @@
 <script lang="ts">
 	import Reports from '#lib/Reports.svelte';
-	import { reports } from '#lib/content.js';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 </script>
 
-<Reports {reports} />
+<Reports reports={data.reports} />

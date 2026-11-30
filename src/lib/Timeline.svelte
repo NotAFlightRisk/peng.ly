@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { pages } from '#lib/config.js';
-	import type { Moment } from '#lib/content.js';
+	import type { Moment, Project } from '#lib/content.js';
 	import Dot from '#lib/Dot.svelte';
 	import Moments, { tally } from '#lib/Moments.svelte';
 	import Panel from '#lib/Panel.svelte';
 	import Egg from '~icons/tabler/egg-cracked';
 	import Empty from '~icons/tabler/filter-off';
 
-	let { moments }: { moments: Moment[] } = $props();
+	let { moments, projects }: { moments: Moment[]; projects: Project[] } = $props();
 
 	const month = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format;
 
@@ -76,7 +76,7 @@
 
 	<div class="months">
 		{#each months as { title, id, dots } (id)}
-			<Panel {id} {title}><Moments moments={dots} /></Panel>
+			<Panel {id} {title}><Moments moments={dots} {projects} /></Panel>
 		{/each}
 		<p hidden><Dot icon={Empty} />{pages.timeline.empty}</p>
 		<p><Dot icon={Egg} />{pages.timeline.end}</p>
