@@ -28,6 +28,7 @@
 			<p>
 				{page.data.description}
 				{#if page.data.all}{page.data.all.lead} <a href={page.data.all.href}>{page.data.all.label}</a>{/if}
+				{#if page.data.rss}or <a href={page.data.rss}>subscribe via RSS</a>{/if}
 			</p>
 			<!-- some pages bring a gadget to sit on the end o' the description -->
 			{#if page.data.beside}

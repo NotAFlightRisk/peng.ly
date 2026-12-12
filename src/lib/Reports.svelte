@@ -6,8 +6,7 @@
 </script>
 
 <ul class:featured={idFirst}>
-	{#each reports as { ghsa, cve, title, repo } (ghsa)}
-		{@const href = `https://github.com/${repo}/security/advisories/${ghsa}`}
+	{#each reports as { ghsa, cve, title, repo, url: href } (ghsa)}
 		{#snippet id()}<a {href} target="_blank"><code>{cve ?? ghsa}</code></a>{/snippet}
 		{#snippet name()}<a class="title" {href} target="_blank" {title}>{title}</a>{/snippet}
 		<li>

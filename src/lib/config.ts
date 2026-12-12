@@ -4,7 +4,7 @@ export const site = {
 	blog: 'https://blog.peng.ly',
 	portfolio: 'https://portfolio.peng.ly',
 	research: 'https://security.peng.ly',
-	author: 'Iain',
+	author: 'Pengly',
 	github: 'NotAFlightRisk',
 	security: 'security@peng.ly',
 	fediverse: '@NotAFlightRisk@mastodon.social',
@@ -184,8 +184,10 @@ export const feed = {
 	max: 100
 };
 
+// the colour each place paints its own logo
 export const links = [
-	{ name: 'GitHub', url: 'https://github.com/NotAFlightRisk' },
-	{ name: 'Mastodon', url: 'https://mastodon.social/@NotAFlightRisk' },
-	{ name: 'Bluesky', url: 'https://bsky.app/profile/peng.ly' }
+	{ name: 'GitHub', url: 'https://github.com/NotAFlightRisk', color: '#181717' },
+	{ name: 'Mastodon', url: 'https://mastodon.social/@NotAFlightRisk', color: '#6364ff' },
+	{ name: 'Bluesky', url: 'https://bsky.app/profile/peng.ly', color: '#1185fe' },
+	{ name: 'DEV', url: 'https://dev.to/notaflightrisk', color: '#0a0a0a' }
 ];

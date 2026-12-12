@@ -21,7 +21,7 @@ export const contributions = [
 	'JanDeDobbeleer/oh-my-posh#7812'
 ];
 
-export type Report = { ghsa: string; cve: string | null; published: string; title: string; repo: string };
+export type Report = { ghsa: string; cve: string | null; published: string; title: string; repo: string; url: string };
 
 export type Screenshot = { src: string; srcset: string; alt: string; width: number; height: number };
 
@@ -31,6 +31,7 @@ export type Project = {
 	description: string;
 	repo: string;
 	site?: string;
+	portfolio: string;
 	logo: string;
 	screenshot?: Screenshot;
 	featured: boolean;

@@ -7,6 +7,7 @@ type Shot = { alt: string; width: number; height: number; dark: { small: string;
 type App = Pick<Project, 'name' | 'title' | 'logo' | 'featured' | 'topics' | 'created'> & {
 	tagline: string;
 	order: number | null;
+	url: string;
 	site: string | null;
 	repo: string;
 	stars: number;
@@ -34,6 +35,7 @@ const project = (app: App): Project => ({
 	description: app.tagline,
 	repo: new URL(app.repo).pathname.slice(1),
 	site: app.site ?? undefined,
+	portfolio: app.url,
 	logo: app.logo,
 	screenshot: app.screenshots[0] && screenshot(app.screenshots[0]),
 	featured: app.featured,
