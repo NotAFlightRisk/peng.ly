@@ -32,7 +32,7 @@ export const moments = async (fetch: typeof globalThis.fetch) => {
 		...external.map(({ repo, number, title, merged }) => moment('theirs', merged, title, github(`${repo}/pull/${number}`), repo)),
 		...shipped.map(({ repo, number, title, merged }) => moment('mine', merged, title, github(`${repo}/pull/${number}`), repo)),
 		...apps.map(({ repo, description, site, created }) => moment('project', created, description, site ?? github(repo), repo)),
-		...advisories.map(({ ghsa, published, title, repo }) => moment('report', published, title, github(`${repo}/security/advisories/${ghsa}`), repo)),
+		...advisories.map(({ published, title, url, repo }) => moment('report', published, title, url, repo)),
 		...posts.map(({ date, title, url }) => moment('post', date, title, url)),
 		...answers.map(({ repo, number, title, answered }) => moment('answer', answered, title, github(`${repo}/discussions/${number}`), repo))
 	].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));

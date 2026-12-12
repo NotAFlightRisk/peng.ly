@@ -1,10 +1,14 @@
 <script lang="ts">
+	import Socials from '#lib/Socials.svelte';
 	import Todo from '#lib/Todo.svelte';
 	import Mugshot from '#lib/visuals/Mugshot.svelte';
 </script>
 
 <div class="about">
-	<div class="profile"><Mugshot /></div>
+	<div class="profile">
+		<Mugshot />
+		<Socials />
+	</div>
 	<Todo text="write the about page" />
 </div>
 
@@ -16,6 +20,8 @@
 	}
 
 	.profile {
+		display: grid;
+		gap: var(--list-gap);
 		width: min(100%, var(--profile-width));
 	}
 

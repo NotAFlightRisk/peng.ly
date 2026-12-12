@@ -7,9 +7,9 @@
 </script>
 
 <ul>
-	{#each projects as { name, description, repo, site, logo } (repo)}
+	{#each projects as { name, description, repo, site, portfolio, logo } (repo)}
 		<li>
-			<h3><a href="/projects/{name}">{name}</a></h3>
+			<h3><a href={portfolio}>{name}</a></h3>
 			<div>
 				<img src={logo} alt="" loading="lazy" />
 				<p>{description}</p>

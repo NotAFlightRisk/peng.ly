@@ -8,5 +8,5 @@ export const reports = (fetch: typeof globalThis.fetch) =>
 		const response = await fetch(new URL('/api/reports.json', site.research));
 		if (!response.ok) throw new Error(`The security site gave us a ${response.status} for its reports`);
 		const list: Report[] = (await response.json()).reports;
-		return list.map(({ ghsa, cve, published, title, repo }) => ({ ghsa, cve, published, title, repo }));
+		return list.map(({ ghsa, cve, published, title, repo, url }) => ({ ghsa, cve, published, title, repo, url }));
 	});

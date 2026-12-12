@@ -2,37 +2,46 @@ import { site } from '#lib/config.js';
 import { byRepo, gh } from '#lib/github.server.js';
 import { once } from '#lib/once.server.js';
 
-type Found = {
-	number: number;
-	title: string;
-	repository_url: string;
-	pull_request: { merged_at: string };
-};
-
-const search = async (fetch: typeof globalThis.fetch, where: string) => {
-	const query = `author:${site.github} is:pr is:merged ${where}`;
-	const found: Found[] = [];
-
-	// GitHub stops at 1000, so newest first means it's the oldest that miss out
-	for (let page = 1; page <= 10; page++) {
-		const path = `search/issues?q=${encodeURIComponent(query)}&advanced_search=true&sort=created&per_page=100&page=${page}`;
-		const { items } = await gh(fetch, path);
-		found.push(...items);
-		if (items.length < 100) break;
+const query = `query ($login: String!, $after: String) {
+	user(login: $login) {
+		pullRequests(states: MERGED, first: 100, after: $after) {
+			pageInfo { hasNextPage endCursor }
+			nodes { number title mergedAt repository { nameWithOwner } }
+		}
 	}
+}`;
 
-	found.sort((a, b) => b.pull_request.merged_at.localeCompare(a.pull_request.merged_at));
+type Found = { number: number; title: string; mergedAt: string; repository: { nameWithOwner: string } };
 
-	return found.map(({ number, title, repository_url, pull_request }) => ({
-		repo: repository_url.split('/repos/')[1],
-		number,
-		title,
-		merged: pull_request.merged_at
-	}));
-};
+// every PR o' mine that went in, wherever it went, newest first
+const pulls = (fetch: typeof globalThis.fetch) =>
+	once('pulls', async () => {
+		const found: Found[] = [];
+		let after: string | null = null;
+
+		do {
+			const { data } = await gh(fetch, 'graphql', { query, variables: { login: site.github, after } });
+			const { nodes, pageInfo } = data.user.pullRequests;
+			found.push(...nodes);
+			after = pageInfo.hasNextPage ? pageInfo.endCursor : null;
+		} while (after);
+
+		found.sort((a, b) => b.mergedAt.localeCompare(a.mergedAt));
+
+		return found.map(({ number, title, mergedAt, repository }) => ({
+			repo: repository.nameWithOwner,
+			number,
+			title,
+			merged: mergedAt
+		}));
+	});
+
+const ours = (repo: string) => repo.startsWith(`${site.github}/`);
 
 // PRs into other people's repos, an' into me own
-export const theirs = (fetch: typeof globalThis.fetch) => once('theirs', () => search(fetch, `-user:${site.github}`));
-export const mine = (fetch: typeof globalThis.fetch) => once('mine', () => search(fetch, `user:${site.github}`));
+export const theirs = async (fetch: typeof globalThis.fetch) =>
+	(await pulls(fetch)).filter(({ repo }) => !ours(repo));
+export const mine = async (fetch: typeof globalThis.fetch) =>
+	(await pulls(fetch)).filter(({ repo }) => ours(repo));
 
 export const merged = async (fetch: typeof globalThis.fetch) => byRepo(await theirs(fetch));
