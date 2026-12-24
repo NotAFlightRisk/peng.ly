@@ -27,7 +27,13 @@ const vercel: Adapter = {
 		config.routes.unshift(
 			{ src: '/.*', headers: security, continue: true },
 			// fresh every build, so a week's fine
-			{ src: '/avatars/.+', headers: { 'cache-control': 'public, max-age=604800' }, continue: true }
+			{ src: '/avatars/.+', headers: { 'cache-control': 'public, max-age=604800' }, continue: true },
+			// some folk still know it by its old name
+			{
+				src: '/projects/portainer-templates-extras/?',
+				headers: { location: '/projects/selfhosted-templates' },
+				status: 301
+			}
 		);
 		config.routes.push({ src: '/.*', status: 404, dest: '/404' });
 		writeFileSync(routing, JSON.stringify(config));
